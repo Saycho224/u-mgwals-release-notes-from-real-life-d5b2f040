@@ -54,6 +54,17 @@ def main() -> int:
         print("ERROR: SHA-256 mismatch on written entry.txt", file=sys.stderr)
         return 1
 
+    # Cross-check against the shipped entry.txt: the program and the
+    # repository must agree on the entry text; fail loudly on drift.
+    here = os.path.dirname(os.path.abspath(__file__))
+    shipped = os.path.join(here, "entry.txt")
+    if os.path.exists(shipped):
+        with open(shipped, "rb") as f:
+            shipped_data = f.read()
+        if shipped_data != data:
+            print("ERROR: shipped entry.txt differs from the embedded entry", file=sys.stderr)
+            return 1
+
     print(f"Wrote {out_path} ({len(data)} bytes, {len(text)} chars)")
     return 0
 

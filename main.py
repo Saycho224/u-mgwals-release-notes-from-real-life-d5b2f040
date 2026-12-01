@@ -30,6 +30,9 @@ def main() -> int:
     if text.strip() == "":
         print("ERROR: entry is only whitespace", file=sys.stderr)
         return 1
+    if text != text.strip():
+        print("ERROR: entry has leading or trailing whitespace", file=sys.stderr)
+        return 1
     if "\n" in text or "\r" in text:
         print("ERROR: entry must be a single line", file=sys.stderr)
         return 1
